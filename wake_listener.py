@@ -7,9 +7,12 @@ import sys
 import os
 import signal
 
-ACCESS_KEY = "jEN9RUBpiJ46RTyk+9TrhR7QSjeMtANAVKx+6IBw0CB9p6SMYrDUAg=="
+ACCESS_KEY = os.environ.get("PICOVOICE_ACCESS_KEY")
 
 def main():
+    if not ACCESS_KEY:
+        raise SystemExit("PICOVOICE_ACCESS_KEY environment variable is required")
+
     print("Initializing Porcupine...")
     porcupine = pvporcupine.create(
         access_key=ACCESS_KEY,
